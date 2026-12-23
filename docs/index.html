@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="default">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Data Extractor — Browser Version</title>
+<meta name="description" content="Extract candidate data from CVs in your browser. Files are processed on your device and never uploaded.">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="" width="56" height="56">
+  <div><h1>Resume Data Extractor</h1>
+  <p>CVs → buckets, search &amp; Excel. <strong>Files are processed in your browser — never uploaded.</strong></p></div>
+  <label class="theme">Theme
+    <select id="theme"><option value="default">Default</option><option value="day">Day</option><option value="night">Night</option></select>
+  </label>
+</header>
+<main>
+  <section id="drop" tabindex="0" aria-label="Upload CV files">
+    <p><strong>Drop CVs here</strong> or click to choose</p>
+    <p class="muted">PDF · DOCX · TXT · RTF · JPG/PNG/WebP (OCR) · ZIP bulk · max 25 MB/file, 100 files</p>
+    <input id="files" type="file" multiple hidden
+      accept=".pdf,.docx,.txt,.rtf,.jpg,.jpeg,.png,.webp,.zip,application/pdf,image/*">
+  </section>
+  <details><summary>Paste CV text instead</summary>
+    <textarea id="paste" rows="7" placeholder="Paste one CV's text…"></textarea>
+    <button id="pasteBtn">Extract pasted CV</button>
+  </details>
+  <p id="status" role="status"></p>
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search name, email, phone, post, skill…">
+    <select id="bucketFilter"><option value="">All buckets</option></select>
+    <button id="csvBtn">Export CSV</button>
+    <button id="xlsxBtn">Export Excel</button>
+    <button id="deleteSelBtn" class="danger">Delete selected</button>
+    <button id="clearBtn" class="danger">Clear all</button>
+  </section>
+  <div id="buckets" class="chips"></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th><input type="checkbox" id="all"></th><th>Name</th><th>Email</th><th>Phone</th>
+    <th>Applied post</th><th>Bucket</th><th>Skills</th><th>Exp.</th><th>Location</th><th>File</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="muted" id="count"></p>
+  <footer>
+    <p>Privacy: extraction runs locally in this tab (PDF/OCR libraries load from CDN; your CV content is not sent anywhere).
+    Candidates are saved only in this browser's local storage — Clear all removes them.
+    Desktop app: <a href="https://usmanbhutta32.gumroad.com/l/plwaeh">free on Gumroad</a> ·
+    <a href="https://github.com/usmanjavaidhr-alt/resume-data-extractor-releases">GitHub releases</a></p>
+  </footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body></html>
